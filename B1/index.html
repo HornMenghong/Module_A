@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B1</title>
+</head>
+<body>
+  
+  <div id="stat">0</div>
+  <button onclick="Increment()">Increment</button>
+
+  <script>
+    function Increment() {
+      const stat = document.getElementById('stat');
+      let target = 0;
+      const count = setInterval(() => {
+        target += 5;
+        stat.innerHTML = target;
+        if(target >= 500) clearInterval(count);
+      }, 50)
+    }
+  </script>
+</body>
+</html>

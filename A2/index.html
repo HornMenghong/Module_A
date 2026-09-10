@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .container {
+      position: absolute;
+      animation: goX 3s linear infinite alternate-reverse,
+      goY 2s linear infinite alternate-reverse;
+    }
+
+    .sun {
+      width: 500px;
+      height: 500px;
+      position: relative;
+      animation: rotate 2s linear infinite alternate-reverse;
+
+      > * {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .circle {
+      width: 50%;
+      height: 50%;
+      border-radius: 50%;
+      border: 1px solid black;
+    }
+
+    .ray {
+      top: 40%;
+      left: 45%;
+      height: 0;
+      width: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-bottom: 100px solid black;
+      transform: translateY(-200px);
+    }
+
+    .ray::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: -22px;
+      height: 0;
+      width: 0;
+      border-left: 23px solid transparent;
+      border-right: 23px solid transparent;
+      border-bottom: 97px solid white;
+    }
+
+    .ray:nth-child(1) { rotate: 0deg;}
+    .ray:nth-child(2) { rotate: 45deg;}
+    .ray:nth-child(3) { rotate: 90deg;}
+    .ray:nth-child(4) { rotate: 135deg;}
+    .ray:nth-child(5) { rotate: 180deg;}
+    .ray:nth-child(6) { rotate: 225deg;}
+    .ray:nth-child(7) { rotate: 270deg;}
+    .ray:nth-child(8) { rotate: 315deg;}
+
+    @keyframes goX {
+      from {
+        left: 0;
+      } to {
+        left: calc(100% - 500px);
+      }
+    }
+
+    @keyframes goY {
+      from {
+        top: 0;
+      } to {
+        top: calc(100% - 500px);
+      }
+    }
+
+    @keyframes rotate {
+      from { 
+        rotate: 0;
+      } to {
+        rotate: 360deg;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <div class="sun">
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="ray"></div>
+      <div class="circle"></div>
+    </div>
+  </div>
+
+</body>
+</html>

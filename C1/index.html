@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C1</title>
+</head>
+<body>
+  
+  <textarea id="input"></textarea>
+  <br>
+  <button onclick="Count()">Count</button>
+  <div id="result"></div>
+
+  <script>
+    function Count() {
+      const result = document.getElementById('result');
+      const input = document.getElementById('input').value;
+      let u = input.match(/[A-Z]/g)||[];
+      let l = input.match(/[a-z]/g)||[];
+      result.innerHTML = `
+        Total Letters : ${u.length + l.length} <br>
+        Uppercases: ${u.length} <br>
+        Lowercases: ${l.length}
+      `
+    }
+
+  </script>
+</body>
+</html>

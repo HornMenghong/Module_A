@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A1</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 500px;
+      height: 500px;
+      position: relative;
+    }
+
+    .quad {
+      height: 50%;
+      width: 50%;
+      background-color: red;
+      background-size: 200% 200%;
+      position: absolute;
+      transition: 0.3s ease;
+    }
+
+    .tr { 
+      right: 0;
+      background-position: 0 100%;
+    }
+    .bl { 
+      bottom: 0;
+      background-position: 100% 0;
+    }
+    .br { 
+      bottom: 0;
+      right: 0;
+      background-position: 100% 100%;
+    }
+
+    .container:hover .tl { transform: translate(-20px, -20px);}
+    .container:hover .tr { transform: translate(20px, -20px);}
+    .container:hover .bl { transform: translate(-20px, 20px);}
+    .container:hover .br { transform: translate(20px, 20px);}
+
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <div class="quad tl"></div>
+    <div class="quad tr"></div>
+    <div class="quad bl"></div>
+    <div class="quad br"></div>
+  </div>
+
+</body>
+</html>

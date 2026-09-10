@@ -1,0 +1,29 @@
+/* Write your styles below */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.star {
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
+
+.star::before {
+  position: absolute;
+  top: 65%;
+  left: 65%;
+  transform: translate(-50%, -50%);
+  content: '\2605';
+  font-size: 500px;
+  color: #FCD116;
+  scale: 1.4;
+}
