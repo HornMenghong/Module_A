@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #dropArea{
+            width: 400px;
+            padding: 40px;
+            border: 2px dashed gray;
+        }
+    </style>
+</head>
+<body>
+    <h2>File Upload</h2>
+    <input type="file" name="" id="fileInput" multiple>
+    <div id="dropArea">
+        Drag and Drop
+    </div>
+    <div id="fileList"></div>
+    <button onclick="startUpload()">Upload</button>
+    <button onclick="pauseUpload()">Pause</button>
+    <button onclick="resumeUpload()">Resume</button>
+
+    <script>
+        let selectFile = [];
+        let paused = false;
+        let uploading = false;
+        let fileInput = document.getElementById("fileInput");
+        let dropArea = document.getElementById("dropArea");
+
+        function sleep(time){
+            return new Promise(function(resolve){
+                setTimeout(resolve, time);
+            })
+        }
+        function formatSize(bytes){
+            if(bytes < 1024 ){
+                return bytes + "bytes";
+            }
+            if (bytes <1024 * 1024 ) {
+                return(bytes / 1024).toFixed(2) + "kb";
+
+            }
+            return (bytes / (1024 * 1024)).toFixed(2) + "mb";
+        }
+
+        
+        function showFile(){
+
+            let fileList = document.getElementById("fileList");
+            fileList.innerHTML = "";
+
+            selectFile.forEach(function(file,index){
+
+                let div = document.createElement("div");
+
+                let image = "";
+
+                if(file.type.startsWith("image/")){
+                    image = `<img src="${URL.createObjectURL(file)}" width="80" height="80" style="object-fit:cover;">`;
+                }
+
+                div.innerHTML = `
+                    <div style="display:flex;align-items:center;gap:10px;margin:10px 0;">
+                        ${image}
+                        <div>
+                            <p>${file.name} - ${formatSize(file.size)}</p>
+                            <p>Progress: <span id="progress-${index}">0%</span></p>
+                        </div>
+                    </div>
+                `;
+
+                fileList.appendChild(div);
+            });
+        }
+        fileInput.addEventListener("change", function(){
+            selectFile = Array.from(this.files);
+            showFile();
+        })
+        dropArea.addEventListener("dragover" , function(event){
+            event.preventDefault();
+            dropArea.classList.add("dragover");
+        })
+        dropArea.addEventListener("dragleave", function(){
+            dropArea.classList.add("dragover");
+        })
+        dropArea.addEventListener("drop", function(event){
+            event.preventDefault();
+            dropArea.classList.remove("dragover");
+
+            selectFile = Array.from(event.dataTransfer.files);
+            showFile();
+        })
+
+        async function uploadFile(file, index) {
+            let chunkSize = 256 * 1024;
+            let totalchunk = Math.ceil(file.size / chunkSize);
+            let fileId = Date.now() + "_" + index;
+
+            for (let chunkNumber = 0; chunkNumber < totalchunk; chunkNumber++) {
+                while (paused) {
+                    document.getElementById("progress-" + index).innerText = "Paused";
+                    await sleep(500);
+                }
+                let start = chunkNumber * chunkSize;
+                let end = Math.min(start + chunkSize, file.size);
+                let chnuck = file.slice(start, end);
+
+                let formData = new FormData();
+
+                formData.append("file", chnuck);
+                formData.append("fileName" , file.name);
+                formData.append("fileId", fileId);
+                formData.append("chunkNumber",chunkNumber);
+                formData.append("totalchunk", totalchunk);
+
+                try {
+                    let response = await fetch("upload.php", {
+                        method:"POST",
+                        body: formData
+                    })
+                    let result = await response.json();
+
+                    if (!result.success) {
+                        alert(result.message);
+                        return false;
+                    }
+                    document.getElementById("progress-"+index).innerText = result.progress + "%";
+                } catch (error) {
+                    alert("Upload Connection Failed");
+                    return false;
+                }
+                await sleep(1000);
+                
+            }
+            return true;
+            
+        }
+        async function startUpload(){
+            if(selectFile.length === 0){
+                alert("Please select a file first");
+                return;
+            }
+            if (uploading) {
+                return;
+            }
+
+            uploading = true;
+            paused = false;
+
+            for (let i = 0; i< selectFile.length; i++) {
+              let success = await uploadFile(selectFile[i], i);
+              if(!success){
+                uploading = false;
+                return;
+              }
+               
+            }
+            uploading = false;
+            alert("all file Uploaded");
+        }
+        function pauseUpload(){
+            if(uploading){
+                paused = true;
+            }
+        }
+        function resumeUpload(){
+            paused = false;
+        }
+
+        
+
+    </script>
+
+</body>
+</html>
